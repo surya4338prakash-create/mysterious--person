@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mysterious Person</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    background: linear-gradient(135deg, #090912, #24113d, #080812);
+    color: white;
+    font-family: Arial, sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 20px;
+}
+
+.container {
+    width: 100%;
+    max-width: 500px;
+    padding: 35px 25px;
+    background: rgba(255,255,255,0.07);
+    border: 1px solid #8055a8;
+    border-radius: 20px;
+    box-shadow: 0 0 30px #512477;
+}
+
+h1 {
+    color: #d5a6ff;
+    letter-spacing: 3px;
+}
+
+.subtitle {
+    color: #c9b8d9;
+    line-height: 1.6;
+}
+
+button {
+    background: #a855f7;
+    color: white;
+    border: none;
+    padding: 13px 25px;
+    margin: 10px;
+    border-radius: 10px;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #7e22ce;
+}
+
+.question {
+    font-size: 21px;
+    line-height: 1.5;
+    margin: 25px 0;
+}
+
+.progress {
+    color: #d8b4fe;
+}
+
+#game {
+    margin-top: 20px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>🔮 MYSTERIOUS PERSON</h1>
+
+<p class="subtitle">
+Everyone has a hidden side.<br>
+Are you ready to discover yours?
+</p>
+
+<div id="game">
+<button onclick="startGame()">START THE MYSTERY</button>
+</div>
+
+</div>
+
+<script>
+
+const questions = [
+"Have you ever hidden your true feelings even from your closest friends?",
+
+"Do you sometimes know things about people without them telling you?",
+
+"Have you ever acted normal while secretly planning something unexpected?",
+
+"Do people often misunderstand your silence?",
+
+"Is there a side of your personality that nobody has discovered yet?",
+
+"Can you keep a secret even when everyone is curious to know it?",
+
+"Have you ever surprised everyone by revealing something they never expected from you?"
+];
+
+let currentQuestion = 0;
+let yesCount = 0;
+
+function startGame() {
+    currentQuestion = 0;
+    yesCount = 0;
+    showQuestion();
+}
+
+function showQuestion() {
+
+    if (currentQuestion >= questions.length) {
+        showResult();
+        return;
+    }
+
+    document.getElementById("game").innerHTML = `
+        <p class="progress">
+        QUESTION ${currentQuestion + 1} / 7
+        </p>
+
+        <div class="question">
+        ${questions[currentQuestion]}
+        </div>
+
+        <button onclick="answer('yes')">YES</button>
+        <button onclick="answer('no')">NO</button>
+    `;
+}
+
+function answer(choice) {
+
+    if (choice === "yes") {
+        yesCount++;
+    }
+
+    currentQuestion++;
+    showQuestion();
+}
+
+function showResult() {
+
+    let result = "";
+
+    if (yesCount >= 6) {
+        result = "THE ULTIMATE MYSTERIOUS PERSON 🔮";
+    }
+    else if (yesCount >= 4) {
+        result = "A SECRETIVE SOUL 🌙";
+    }
+    else if (yesCount >= 2) {
+        result = "A LITTLE MYSTERIOUS ✨";
+    }
+    else {
+        result = "AN OPEN BOOK 📖";
+    }
+
+    document.getElementById("game").innerHTML = `
+        <h2>THE MYSTERY IS REVEALED!</h2>
+        <p>Your mysterious score:</p>
+        <h1>${yesCount} / 7</h1>
+        <h2>${result}</h2>
+        <p>Every person has a story that nobody knows.</p>
+        <button onclick="startGame()">TRY AGAIN</button>
+    `;
+}
+
+</script>
+
+</body>
+</html>
